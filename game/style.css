@@ -1,0 +1,91 @@
+/* DO NOT WAKE THE CAT — warm pantry palette, big labels, thick outlines. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 14px 18px 20px;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background: #2b1a12; color: #fff7e8;
+}
+header { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; justify-content: space-between; max-width: 1280px; margin: 0 auto 12px; }
+.title-block h1 { margin: 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: 1px; color: #ffd98a; text-shadow: 3px 3px 0 #b33a2b; }
+.title-block p { margin: 4px 0 0; max-width: 640px; font-size: 16px; color: #f6e3c2; }
+.hud { display: grid; gap: 8px; min-width: 320px; }
+#locks { display: flex; gap: 8px; }
+.lock-chip { background: #b33a2b; border: 3px solid #3a2418; border-radius: 999px; padding: 4px 14px; font-weight: 900; }
+.lock-chip.done { background: #3f7d4e; }
+.noise-label, #noise-label { font-weight: 800; font-size: 15px; }
+.noise-track { height: 18px; background: #4a2f1e; border: 3px solid #3a2418; border-radius: 999px; overflow: hidden; }
+#noise-fill { height: 100%; width: 0; transition: width .45s ease; }
+#noise-fill.ok { background: linear-gradient(90deg, #3f7d4e, #8fce62); }
+#noise-fill.warn { background: linear-gradient(90deg, #e8893a, #f2c14e); }
+#noise-fill.bad { background: linear-gradient(90deg, #b33a2b, #e85d3a); }
+.hud-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  font: inherit; font-weight: 800; cursor: pointer;
+  background: #fff7e8; color: #3a2418; border: 3px solid #3a2418; border-radius: 12px;
+  padding: 7px 14px; box-shadow: 0 3px 0 #3a2418;
+}
+button:hover { background: #ffd98a; }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 #3a2418; }
+button:focus-visible, .hotspot:focus-visible { outline: 4px solid #f2c14e; outline-offset: 2px; }
+main { max-width: 1280px; margin: 0 auto; }
+.stage { position: relative; border: 6px solid #3a2418; border-radius: 18px; overflow: hidden; background: #f6e3c2; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+.stage svg { display: block; width: 100%; height: auto; }
+#hotspots { position: absolute; inset: 0; }
+.hotspot { position: absolute; background: transparent; border: none; box-shadow: none; padding: 0; border-radius: 14px; }
+.hotspot:hover { background: rgba(255, 217, 138, .22); box-shadow: inset 0 0 0 3px rgba(179, 58, 43, .65); }
+.below { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 14px; }
+@media (max-width: 760px) { .below { grid-template-columns: 1fr; } }
+#message {
+  margin: 0; background: #fff7e8; color: #3a2418; border: 4px solid #3a2418; border-radius: 16px;
+  padding: 14px 18px; font-size: 18px; font-weight: 700; line-height: 1.45; min-height: 86px;
+}
+.inventory-wrap { background: #3d2718; border: 4px solid #3a2418; border-radius: 16px; padding: 10px 14px; }
+.inventory-wrap h2 { margin: 2px 0 8px; font-size: 17px; letter-spacing: 1px; color: #ffd98a; }
+#inventory { display: flex; flex-wrap: wrap; gap: 8px; }
+.item { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.item.selected { background: #f2c14e; outline: 3px solid #b33a2b; }
+.item-icon { font-size: 22px; }
+.empty-inv { color: #e8c795; font-weight: 700; }
+footer { max-width: 1280px; margin: 14px auto 0; color: #e8c795; font-weight: 700; font-size: 14px; }
+
+.modal-back { position: fixed; inset: 0; background: rgba(43, 26, 18, .55); display: grid; place-items: center; z-index: 10; padding: 16px; }
+.modal {
+  background: #fff7e8; color: #3a2418; border: 5px solid #3a2418; border-radius: 20px;
+  padding: 22px 26px; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+.modal h2 { margin: 0 0 8px; font-size: 27px; }
+.modal p { font-size: 17px; line-height: 1.45; }
+.modal ul { text-align: left; font-size: 16px; line-height: 1.55; }
+.modal .small { font-size: 14px; color: #7a5a3a; font-weight: 700; }
+.modal button { margin: 5px; }
+.modal button.big { background: #3f7d4e; color: #fff7e8; font-size: 18px; padding: 11px 22px; }
+.modal button.danger { background: #b33a2b; color: #fff7e8; }
+.code-display { font-size: 42px; font-weight: 900; letter-spacing: 8px; background: #22333a; color: #bfe8c9; border-radius: 12px; padding: 8px; margin: 12px auto; max-width: 280px; }
+.keypad { display: grid; grid-template-columns: repeat(3, 76px); gap: 9px; justify-content: center; }
+.keypad button { font-size: 24px; padding: 12px 0; }
+.dials { display: flex; gap: 18px; justify-content: center; margin: 14px 0; }
+.dial { display: grid; gap: 6px; justify-items: center; }
+.dial-num { font-size: 52px; font-weight: 900; background: #22333a; color: #ffd98a; border: 4px solid #3a2418; border-radius: 16px; width: 84px; padding: 6px 0; }
+.trade-progress { font-size: 36px; letter-spacing: 14px; margin: 8px 0; }
+.trade-progress span { opacity: .25; }
+.trade-progress span.done { opacity: 1; }
+.grade { font-size: 56px; font-weight: 900; letter-spacing: 4px; color: #b33a2b; text-shadow: 3px 3px 0 #ffd98a; }
+
+.zzz { animation: floatz 2.6s ease-in-out infinite; }
+.z2 { animation-delay: 1.2s; }
+@keyframes floatz { 0%,100% { transform: translateY(0); opacity: .85; } 50% { transform: translateY(-9px); opacity: 1; } }
+.steam path { animation: steamrise 2.2s ease-in-out infinite; }
+@keyframes steamrise { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+.dangle { transform-origin: 880px 0; animation: sway 3.4s ease-in-out infinite; }
+@keyframes sway { 0%,100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+.key-glint { animation: glint 1.8s ease-in-out infinite; }
+@keyframes glint { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+#objective { margin:0 0 10px; background:linear-gradient(90deg,#b33a2b,#e8893a); color:#fff7e8;
+  border:4px solid #3a2418; border-radius:14px; padding:10px 16px; font-weight:900; font-size:17px; letter-spacing:.3px; }
+.cat-breathe { transform-origin: 0 40px; animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.012,1.035); } }
+.dream { animation: floatz 3.6s ease-in-out infinite; }
+.sunray { animation: raypulse 4s ease-in-out infinite; }
+@keyframes raypulse { 0%,100% { opacity:.16; } 50% { opacity:.30; } }

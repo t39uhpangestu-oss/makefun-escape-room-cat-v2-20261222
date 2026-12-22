@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DO NOT WAKE THE CAT — escape Grandma's pantry before sunrise</title>
+<meta name="description" content="A one-room escape game: weigh the jam jars, steam the mirror code, and trade one sardine for the key the cat is sleeping on. Three locks, one enormous cat, zero loud noises.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <h1>🐱 DO NOT WAKE THE CAT</h1>
+    <p>Escape Grandma's pantry before sunrise: weigh the jam jars, steam the mirror
+       code, and trade one sardine for the key Biscuit is sleeping on. Beat the dawn clock, keep the quiet streak.</p>
+  </div>
+  <div class="hud">
+    <div id="locks" aria-label="Lock progress"></div>
+    <div class="noise" aria-label="Noise meter">
+      <div id="noise-label">Biscuit: fast asleep 😴 · noise 0/100</div>
+      <div class="noise-track"><div id="noise-fill" class="ok"></div></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="hint-btn">💡 Hint (H)</button>
+      <button id="help-btn">❓ How to play</button>
+      <button id="sound-btn">🔊 Sound on</button>
+      <button id="restart-btn">↻ Restart</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p id="objective" role="status"></p>
+  <section class="stage" aria-label="Grandma's pantry, one room in a single frame">
+    <div id="room"></div>
+    <div id="hotspots"></div>
+  </section>
+  <section class="below">
+    <p id="message" role="status" aria-live="polite"></p>
+    <div class="inventory-wrap">
+      <h2>🎒 Inventory</h2>
+      <div id="inventory"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  One room · three locks · a keypad, three dials, and a clue hidden in plain sight ·
+  click the room, combine items, keep the noise meter down. Progress autosaves.
+</footer>
+
+<div id="modal-root"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
